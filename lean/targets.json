@@ -24,6 +24,30 @@
           "value": "两条恒等式建立二维有理数递推数组的主对角线、首行与莫比乌斯函数及其求和函数之间的联系。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero entries are determined before any recursion. The corner equals one and both adjacent border entries equal two. The border recurrence begins at three and the diagonal sum begins at two. The diagonal conjecture includes one and the first-row conjecture begins at two.",
+        "correspondence": {
+          "conclusion": "The conjunction requires that the diagonal equal n times the Möbius value and the first row equal two plus the summatory Möbius value.",
+          "correspondence": "Verbatim anchors link the ordered branches and both quantified equalities in the frozen README and target. Both display languages preserve the same effective indices, intervals and operations.",
+          "definitions": "The frozen manuscript follows the executable Somos branches at archived HTML lines 318 and 334. Mathlib supplies the arithmetic Möbius function and Lean expands the Mertens function as its inclusive prefix sum.",
+          "hypotheses": "The diagonal covers positive integers n and the first row covers integers k>1, for the same rational array with corner one.",
+          "reviewer": "site-review-zBTSwn1jr9bsPOfoVEy66PAcYl2n-YfdodsSkQTJzfM",
+          "scope": "The source target is the executable corner-one array and the two OEIS COMMENTS conjectures. The linked Math.SE question at ID 50719 has a separate evidence record and unverified exact scope.",
+          "source_statement": "OEIS A192763 COMMENTS, the first two sentences at archived HTML line 202, states both universal conjectures for the array."
+        },
+        "dependencies": "Mathlib supplies the natural and rational operations, inclusive sums and Möbius function. The separate solution candidate imports the fixed TrureTuring declaration.",
+        "domains": "Entries are rational and the Lean indices are natural. Positive indices carry the displayed recurrence, with a zero-edge extension.",
+        "evidence": {
+          "audit_sha256": "2f5fe34230e37baddb5452c2613573cfdbd5d4a44b7c5bfab8d779db66761821",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8326147a7ded16c787fc1090616740c7c546f632834fca5583f53f16b2d3e35f"
+        },
+        "nonvacuity": "The two guards hold at n=1 and k=2 respectively and each includes infinitely many natural indices for the total rational array.",
+        "preparer": "site-publication-9c9d6b4057aec77ae9a184c040ccc719f6c7c686",
+        "reviewer": "site-review-zBTSwn1jr9bsPOfoVEy66PAcYl2n-YfdodsSkQTJzfM",
+        "source_sha256": "a42029d0087d5ddff04c91df6494815ad95a163b7f8159d5281089da167ae3a4",
+        "target_digest": "26ed1ca128c3cb0a73a332d463146c4af84058a8327b95c2055483eb49f55c0e"
+      },
       "source": {
         "authors": [
           "Mats Granvik"
@@ -34,7 +58,7 @@
         "revision": "9c9d6b4057aec77ae9a184c040ccc719f6c7c686",
         "sha256": "a42029d0087d5ddff04c91df6494815ad95a163b7f8159d5281089da167ae3a4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "26ed1ca128c3cb0a73a332d463146c4af84058a8327b95c2055483eb49f55c0e"
     }
   }
