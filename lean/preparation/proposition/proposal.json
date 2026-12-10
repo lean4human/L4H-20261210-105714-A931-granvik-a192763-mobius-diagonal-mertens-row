@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T(n,k)$ be the symmetric array of rational numbers in OEIS A192763",
+      "id": "rational-array",
+      "lean_fragment": "def granvikMertensArrayT (n k : ℕ) : ℚ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formal array is extended by $T(n,0)=T(0,k)=0$ for natural-number indices.",
+      "id": "zero-extension",
+      "lean_fragment": "if hz : n = 0 ∨ k = 0 then 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(1,1)=1,\\qquad T(2,1)=T(1,2)=2,",
+      "id": "initial-values",
+      "lean_fragment": "else if hs : n < k then granvikMertensArrayT k n\n  else if hb : k = 1 then\n    if hn : n ≤ 2 then n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,1)=T(n-1,1)+\\frac{-T(n-1,1)-\\sum_{i=2}^{n-1}T(n,i)}{n+1}\\qquad(n\\geq 3).",
+      "id": "border-recurrence",
+      "lean_fragment": "(-granvikMertensArrayT (n - 1) 1 -\n        ∑ i ∈ (Icc 2 (n - 1)).attach, granvikMertensArrayT n i) / (n + 1) + granvikMertensArrayT (n - 1) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n>k\\geq 2$, define\n$$\nT(n,k)=T\\bigl(k,1+((n-1)\\bmod k)\\bigr),",
+      "id": "lower-interior",
+      "lean_fragment": "else if hi : k < n then granvikMertensArrayT k ((n - 1) % k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and for $n\\geq 2$, define\n$$\nT(n,n)=-\\sum_{i=1}^{n-1}T(n,i).",
+      "id": "diagonal-recurrence",
+      "lean_fragment": "else -∑ i ∈ (Icc 1 (n - 1)).attach, granvikMertensArrayT n i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $T(n,k)=T(k,n)$ for $1\\leq n<k$.",
+      "id": "symmetry",
+      "lean_fragment": "else if hs : n < k then granvikMertensArrayT k n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$, $T(n,n)=n\\mu(n)$.",
+      "id": "mobius-diagonal",
+      "lean_fragment": "(∀ n : ℕ, 1 ≤ n → granvikMertensArrayT n n = (n : ℚ) * (ArithmeticFunction.moebius n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\geq 2$, $T(1,k)=2+M(k)$.",
+      "id": "mertens-first-row",
+      "lean_fragment": "(∀ k : ℕ, 2 ≤ k → granvikMertensArrayT 1 k =\n      2 + ∑ j ∈ Icc 1 k, (ArithmeticFunction.moebius j : ℚ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9c9d6b4057aec77ae9a184c040ccc719f6c7c686",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states both OEIS conjectures for Somos’s corner-one recurrence, with every positive diagonal index and every first-row column starting at two.",
+      "credit": "Mats Granvik posed the two conjectures in OEIS A192763. Granvik and Olivier Gérard supplied the first Mathematica program. Michael Somos supplied the Mathematica and PARI programs used as the definition. The fixed TrureTuring result proves the two statements.",
+      "motivation": "The diagonal and first row of a single two-index rational recurrence give formulas for the Möbius function and its summatory function.",
+      "statement": "Let $T(n,k)$ be the symmetric array of rational numbers in OEIS A192763 defined by the following recurrence from Michael Somos’s Mathematica and PARI programs. For positive indices, the initial values and the border recurrence are\n$$\nT(1,1)=1,\\qquad T(2,1)=T(1,2)=2,\n$$\n$$\nT(n,1)=T(n-1,1)+\\frac{-T(n-1,1)-\\sum_{i=2}^{n-1}T(n,i)}{n+1}\\qquad(n\\geq 3).\n$$\nFor $n>k\\geq 2$, define\n$$\nT(n,k)=T\\bigl(k,1+((n-1)\\bmod k)\\bigr),\n$$\nand for $n\\geq 2$, define\n$$\nT(n,n)=-\\sum_{i=1}^{n-1}T(n,i).\n$$\nUse $T(n,k)=T(k,n)$ for $1\\leq n<k$. Let $\\mu$ be the Möbius function and let $M(k)=\\sum_{j=1}^k\\mu(j)$ be the Mertens function. Prove both conjectures of Granvik:\n\n1. For every positive integer $n$, $T(n,n)=n\\mu(n)$.\n2. For every integer $k\\geq 2$, $T(1,k)=2+M(k)$.",
+      "title": "Granvik’s Möbius diagonal and Mertens row conjectures for OEIS A192763"
+    },
+    "zh": {
+      "contribution": "Lean 对 Somos 的角点为一的递推写出两条猜想的合取，覆盖每个正整数对角线指标与从二开始的每个首行列指标。",
+      "credit": "Mats Granvik 在 OEIS A192763 中提出两条猜想。Granvik 和 Olivier Gérard 提供了第一段 Mathematica 程序。Michael Somos 提供了这里用作定义的 Mathematica 与 PARI 程序。固定版本的 TrureTuring 定理证明了两条猜想。",
+      "motivation": "同一个二维有理数递推的主对角线和首行分别给出莫比乌斯函数及其求和函数的公式。",
+      "statement": "设 $T(n,k)$ 为 OEIS A192763 中的有理数对称数组，按 Michael Somos 的 Mathematica 和 PARI 程序规定如下递推。对于正整数下标，初值及边界递推为\n$$\nT(1,1)=1,\\qquad T(2,1)=T(1,2)=2,\n$$\n$$\nT(n,1)=T(n-1,1)+\\frac{-T(n-1,1)-\\sum_{i=2}^{n-1}T(n,i)}{n+1}\\qquad(n\\geq 3).\n$$\n当 $n>k\\geq 2$ 时，定义\n$$\nT(n,k)=T\\bigl(k,1+((n-1)\\bmod k)\\bigr),\n$$\n当 $n\\geq 2$ 时，定义\n$$\nT(n,n)=-\\sum_{i=1}^{n-1}T(n,i).\n$$\n当 $1\\leq n<k$ 时，令 $T(n,k)=T(k,n)$。记 $\\mu$ 为莫比乌斯函数，$M(k)=\\sum_{j=1}^k\\mu(j)$ 为默滕斯函数。证明 Granvik 的两条猜想：\n\n1. 对任意正整数 $n$，有 $T(n,n)=n\\mu(n)$。\n2. 对任意整数 $k\\geq 2$，有 $T(1,k)=2+M(k)$。",
+      "title": "Granvik 的 OEIS A192763 莫比乌斯对角线与默滕斯首行猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105714-A931-granvik-a192763-mobius-diagonal-mertens-row",
+  "review_scope": {
+    "boundary_cases": "Zero entries are determined before any recursion. The corner equals one and both adjacent border entries equal two. The border recurrence begins at three and the diagonal sum begins at two. The diagonal conjecture includes one and the first-row conjecture begins at two.",
+    "correspondence": {
+      "conclusion": "The conjunction requires that the diagonal equal n times the Möbius value and the first row equal two plus the summatory Möbius value.",
+      "correspondence": "Verbatim anchors link the ordered branches and both quantified equalities in the frozen README and target. Both display languages preserve the same effective indices, intervals and operations.",
+      "definitions": "The frozen manuscript follows the executable Somos branches at archived HTML lines 318 and 334. Mathlib supplies the arithmetic Möbius function and Lean expands the Mertens function as its inclusive prefix sum.",
+      "hypotheses": "The diagonal covers positive integers n and the first row covers integers k>1, for the same rational array with corner one.",
+      "reviewer": "site-review-zBTSwn1jr9bsPOfoVEy66PAcYl2n-YfdodsSkQTJzfM",
+      "scope": "The source target is the executable corner-one array and the two OEIS COMMENTS conjectures. The linked Math.SE question at ID 50719 has a separate evidence record and unverified exact scope.",
+      "source_statement": "OEIS A192763 COMMENTS, the first two sentences at archived HTML line 202, states both universal conjectures for the array."
+    },
+    "dependencies": "Mathlib supplies the natural and rational operations, inclusive sums and Möbius function. The separate solution candidate imports the fixed TrureTuring declaration.",
+    "domains": "Entries are rational and the Lean indices are natural. Positive indices carry the displayed recurrence, with a zero-edge extension.",
+    "nonvacuity": "The two guards hold at n=1 and k=2 respectively and each includes infinitely many natural indices for the total rational array.",
+    "preparer": "site-publication-9c9d6b4057aec77ae9a184c040ccc719f6c7c686",
+    "reviewer": "site-review-zBTSwn1jr9bsPOfoVEy66PAcYl2n-YfdodsSkQTJzfM",
+    "source_sha256": "a42029d0087d5ddff04c91df6494815ad95a163b7f8159d5281089da167ae3a4",
+    "target_digest": "26ed1ca128c3cb0a73a332d463146c4af84058a8327b95c2055483eb49f55c0e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mats Granvik"
+    ],
+    "locator": "OEIS A192763, COMMENTS, the first two sentences. The array is fixed by the corner-one programs in MATHEMATICA and PROG (Michael Somos, 19 July 2011), agreeing with the Granvik–Gérard program (10 July 2011).",
+    "path": "README.md",
+    "prior_credit": "Mats Granvik posed the two conjectures in OEIS A192763. The executable recurrences were contributed by Granvik and Olivier Gérard and by Michael Somos in July 2011. The fixed TrureTuring declaration D5.S3.Arith.GranvikMertensArray.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves both identities, including the diagonal at one and every first-row index at least two.",
+    "revision": "9c9d6b4057aec77ae9a184c040ccc719f6c7c686",
+    "sha256": "a42029d0087d5ddff04c91df6494815ad95a163b7f8159d5281089da167ae3a4"
+  },
+  "source_digest": "a42029d0087d5ddff04c91df6494815ad95a163b7f8159d5281089da167ae3a4",
+  "sources": {
+    "README.md": {
+      "sha256": "a42029d0087d5ddff04c91df6494815ad95a163b7f8159d5281089da167ae3a4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\nopen scoped BigOperators\n\n/-- The rational array defined by Somos in OEIS A192763. Zero index cells are zero. -/\ndef granvikMertensArrayT (n k : ℕ) : ℚ :=\n  if hz : n = 0 ∨ k = 0 then 0\n  else if hs : n < k then granvikMertensArrayT k n\n  else if hb : k = 1 then\n    if hn : n ≤ 2 then n\n    else\n      (-granvikMertensArrayT (n - 1) 1 -\n        ∑ i ∈ (Icc 2 (n - 1)).attach, granvikMertensArrayT n i) / (n + 1) + granvikMertensArrayT (n - 1) 1\n  else if hi : k < n then granvikMertensArrayT k ((n - 1) % k + 1)\n  else -∑ i ∈ (Icc 1 (n - 1)).attach, granvikMertensArrayT n i\ntermination_by 4 * max n k +\n  if n < k then 3 else if n = k then 2 else if k = 1 then 1 else 0\ndecreasing_by\n  all_goals simp_wf\n  all_goals try (have := Nat.mod_lt (n - 1) (by omega : 0 < k))\n  all_goals try (have := Finset.mem_Icc.mp i.property)\n  all_goals split_ifs <;> omega\n\ndef wishpool_target_prop : Prop :=\n    (∀ n : ℕ, 1 ≤ n → granvikMertensArrayT n n = (n : ℚ) * (ArithmeticFunction.moebius n : ℚ)) ∧\n    (∀ k : ℕ, 2 ≤ k → granvikMertensArrayT 1 k =\n      2 + ∑ j ∈ Icc 1 k, (ArithmeticFunction.moebius j : ℚ))\n",
+    "state": "preparing",
+    "target_digest": "26ed1ca128c3cb0a73a332d463146c4af84058a8327b95c2055483eb49f55c0e"
+  },
+  "target_id": "proposition"
+}

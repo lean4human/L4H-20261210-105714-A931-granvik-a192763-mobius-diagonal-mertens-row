@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An initial guard handles zero, so every subsequent branch has positive indices.",
+      "clause": "rational-array",
+      "conclusion": "The ordered branches of the fixed definition determine a single rational value for each pair.",
+      "definitions": "Lean uses natural-number indices and exact rational values, as in the Somos recurrence on positive indices.",
+      "dependencies": "Mathlib provides rational arithmetic. The recursive definition uses a decreasing natural-valued measure.",
+      "hypotheses": "The manuscript gives positive integral indices for the recurrence and specifies an extension to the zero edges.",
+      "nonvacuity": "The domain includes the corner, adjacent seeds, and all positive rows and columns.",
+      "quantifiers": "The recurrence assigns one array value at each allowed two-index pair.",
+      "scope_and_credit": "Somos supplied the executable programs used as the definition. Granvik stated the two conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The intersection (0,0) and both edges away from the origin are included.",
+      "clause": "zero-extension",
+      "conclusion": "Each zero-index cell is sent to zero before any recursive branch is evaluated.",
+      "definitions": "The zero test is a disjunction covering both axes, and its return value is rational zero.",
+      "dependencies": "This branch calls no other array entries and uses only the natural zero tests and rational zero.",
+      "hypotheses": "This branch requires and covers exactly the cases in which at least one index equals zero.",
+      "nonvacuity": "The stated extension applies, for example, at (1,0), (0,1) and (0,0).",
+      "quantifiers": "All natural-number entries with either row or column zero are covered by one guard.",
+      "scope_and_credit": "The formal convention retains the zero-on-nonpositive branch of both Somos programs on the natural domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The seed branch covers n=1 and n=2. The first-column recurrence applies from n=3 onward.",
+      "clause": "initial-values",
+      "conclusion": "The definition supplies the corner value one and value two at each adjacent border cell.",
+      "definitions": "With k=1 and n≤2, Lean returns n as a rational. The transposition branch determines (1,2).",
+      "dependencies": "The seeds use the rational cast of n and the immediately preceding transposition branch.",
+      "hypotheses": "The positive seed cases have the column one after any transposition and a row index at most two.",
+      "nonvacuity": "These are three explicit positive-index inputs with results fixed by the definition.",
+      "quantifiers": "The corner and the two adjacent border cells are fixed at the positive pairs (1,1), (2,1) and (1,2).",
+      "scope_and_credit": "The corner-one normalization agrees with the executable programs and the displayed OEIS example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 the interval has only i=2 and the previous border value is the seed at row two.",
+      "clause": "border-recurrence",
+      "conclusion": "The rational denominator is n+1. The previous border term is added outside the fraction.",
+      "definitions": "The fraction uses the negated previous border value minus the sum over the closed interval from 2 to n−1.",
+      "dependencies": "The attached interval has the same members as Finset.Icc. The measure decreases for each recursive call.",
+      "hypotheses": "Once the earlier guards have failed and k=1, the non-seed branch is exactly n≥3.",
+      "nonvacuity": "For every n≥3 the denominator is positive and all arguments in the recursion are defined.",
+      "quantifiers": "The equation applies to every natural row n≥3 with the column fixed at one.",
+      "scope_and_credit": "This is the border equation in the Somos programs. The manuscript writes the outside addition in the opposite order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A remainder zero gives column one and a remainder k−1 gives column k.",
+      "clause": "lower-interior",
+      "conclusion": "The resulting entry has first index k and second index one plus the remainder of n−1 modulo k.",
+      "definitions": "The natural remainder of n−1 modulo k plus one expresses the one-based residue used by Somos.",
+      "dependencies": "The natural remainder bound ensures the maximum index drops from n to k in this branch.",
+      "hypotheses": "After excluding zero and column one, the guard k<n applies with divisor k≥2.",
+      "nonvacuity": "The branch applies at (3,2), and for any allowed pair the new column lies in the interval from one to k.",
+      "quantifiers": "Every strict lower-interior pair n>k≥2 has exactly the modular reduction specified.",
+      "scope_and_credit": "The modular definition is the strict lower-interior case in Somos’s executable corner-one recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=2 the sum has a single summand at column one. The corner n=1 uses the seed instead.",
+      "clause": "diagonal-recurrence",
+      "conclusion": "The value equals the additive inverse of the rational sum from columns one through n−1.",
+      "definitions": "Both indices are equal and the finite sum covers all preceding columns of that row.",
+      "dependencies": "Finset.Icc includes its endpoints, and the recursion phase decreases for the preceding cells.",
+      "hypotheses": "The preceding guards leave positive equal indices with common value at least two.",
+      "nonvacuity": "Every n≥2 supplies a nonempty interval of preceding columns, beginning with the row two case.",
+      "quantifiers": "The negative row sum defines each diagonal entry at index n≥2.",
+      "scope_and_credit": "The negative row sum comes from Somos’s definition. Granvik’s closed form is the first separate proof obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal positive indices use the corner or diagonal branch, and zero pairs use the earlier zero guard.",
+      "clause": "symmetry",
+      "conclusion": "The upper-triangular value is the corresponding lower-triangular value with the indices exchanged.",
+      "definitions": "Lean calls the same rational array with its natural-number arguments exchanged.",
+      "dependencies": "Transposition retains the maximum index and lowers the recursion phase from three.",
+      "hypotheses": "The initial zero guard has failed and the symmetry guard then requires n<k.",
+      "nonvacuity": "The guard covers (1,2) and all positive strict upper-triangular pairs.",
+      "quantifiers": "All positive strict upper-triangular pairs are identified with their transposes.",
+      "scope_and_credit": "The transposition appears explicitly in both Somos programs and relates the first column to Granvik’s first row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes n=1, where both the corner seed and the product with μ(1) equal one.",
+      "clause": "mobius-diagonal",
+      "conclusion": "The diagonal cell equals n multiplied by the arithmetic Möbius value at that same n.",
+      "definitions": "Both n and Mathlib’s arithmetic Möbius value at n are cast to the rationals before multiplication.",
+      "dependencies": "Mathlib supplies the Möbius function and the fixed upstream theorem proves this equality as its first conjunct.",
+      "hypotheses": "Positivity is the only restriction on n. All composite and nonsquarefree indices are included.",
+      "nonvacuity": "The condition is satisfied at n=1 and extends over all positive integers.",
+      "quantifiers": "The first conjunct ranges universally over natural n with 1≤n, exactly the positive integers.",
+      "scope_and_credit": "The first COMMENTS conjecture belongs to Mats Granvik. The formal proof is credited to the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=2 the seeded value is two because μ(1)+μ(2)=0. Column one is outside this conjecture.",
+      "clause": "mertens-first-row",
+      "conclusion": "The first-row cell equals the constant two plus the sum of the rational Möbius values through k.",
+      "definitions": "The manuscript defines M(k) as the summatory Möbius function and Lean expands it as the inclusive sum from 1 to k.",
+      "dependencies": "This equality uses Mathlib’s Möbius function and inclusive finite sums. It is the second conjunct of the fixed upstream theorem.",
+      "hypotheses": "The source’s bound k>1 is equivalent to the Lean bound 2≤k. The first index is fixed at one.",
+      "nonvacuity": "The assumption already holds at k=2 and extends over every following first-row column.",
+      "quantifiers": "The second conjunct universally quantifies k≥2, the same range when expressed using integers or naturals.",
+      "scope_and_credit": "The second COMMENTS conjecture belongs to Mats Granvik. The formal proof uses the fixed OEIS array at corner one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8326147a7ded16c787fc1090616740c7c546f632834fca5583f53f16b2d3e35f",
+  "repository": "lean4human/L4H-20261210-105714-A931-granvik-a192763-mobius-diagonal-mertens-row",
+  "reviewer_operation": "site-review-zBTSwn1jr9bsPOfoVEy66PAcYl2n-YfdodsSkQTJzfM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two numbered obligations in the frozen manuscript are exactly the two conjectures in the first and second sentences of OEIS A192763 COMMENTS at archived line 202. The link titles for A055615 and A002321 fix the corresponding Möbius product and finite prefix sum. The two Somos programs at lines 318 and 334, corroborated by the example at lines 263–265, determine every branch at positive indices and the formal zero-edge extension. Both conjuncts and all index bounds are preserved in the target. The related Math.SE item at line 229 is a separate source coordinate.",
+  "source_digest": "a42029d0087d5ddff04c91df6494815ad95a163b7f8159d5281089da167ae3a4",
+  "target_id": "proposition"
+}
