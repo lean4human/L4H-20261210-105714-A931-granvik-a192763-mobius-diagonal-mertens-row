@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105714-A931-granvik-a192763-mobius-diagonal-mertens-row",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T(n,k)$ be the symmetric array of rational numbers in OEIS A192763 defined by the following recurrence from Michael Somos’s Mathematica and PARI programs. For positive indices, the initial values and the border recurrence are\n$$\nT(1,1)=1,\\qquad T(2,1)=T(1,2)=2,\n$$\n$$\nT(n,1)=T(n-1,1)+\\frac{-T(n-1,1)-\\sum_{i=2}^{n-1}T(n,i)}{n+1}\\qquad(n\\geq 3).\n$$\nFor $n>k\\geq 2$, define\n$$\nT(n,k)=T\\bigl(k,1+((n-1)\\bmod k)\\bigr),\n$$\nand for $n\\geq 2$, define\n$$\nT(n,n)=-\\sum_{i=1}^{n-1}T(n,i).\n$$\nUse $T(n,k)=T(k,n)$ for $1\\leq n<k$. Let $\\mu$ be the Möbius function and let $M(k)=\\sum_{j=1}^k\\mu(j)$ be the Mertens function. Prove both conjectures of Granvik:\n\n1. For every positive integer $n$, $T(n,n)=n\\mu(n)$.\n2. For every integer $k\\geq 2$, $T(1,k)=2+M(k)$.",
+          "title": "Granvik’s Möbius diagonal and Mertens row conjectures for OEIS A192763",
+          "value": "The two identities connect the diagonal and border of a two-dimensional rational recurrence to the Möbius function and its summatory function."
+        },
+        "zh": {
+          "statement": "设 $T(n,k)$ 为 OEIS A192763 中的有理数对称数组，按 Michael Somos 的 Mathematica 和 PARI 程序规定如下递推。对于正整数下标，初值及边界递推为\n$$\nT(1,1)=1,\\qquad T(2,1)=T(1,2)=2,\n$$\n$$\nT(n,1)=T(n-1,1)+\\frac{-T(n-1,1)-\\sum_{i=2}^{n-1}T(n,i)}{n+1}\\qquad(n\\geq 3).\n$$\n当 $n>k\\geq 2$ 时，定义\n$$\nT(n,k)=T\\bigl(k,1+((n-1)\\bmod k)\\bigr),\n$$\n当 $n\\geq 2$ 时，定义\n$$\nT(n,n)=-\\sum_{i=1}^{n-1}T(n,i).\n$$\n当 $1\\leq n<k$ 时，令 $T(n,k)=T(k,n)$。记 $\\mu$ 为莫比乌斯函数，$M(k)=\\sum_{j=1}^k\\mu(j)$ 为默滕斯函数。证明 Granvik 的两条猜想：\n\n1. 对任意正整数 $n$，有 $T(n,n)=n\\mu(n)$。\n2. 对任意整数 $k\\geq 2$，有 $T(1,k)=2+M(k)$。",
+          "title": "Granvik 的 OEIS A192763 莫比乌斯对角线与默滕斯首行猜想",
+          "value": "两条恒等式建立二维有理数递推数组的主对角线、首行与莫比乌斯函数及其求和函数之间的联系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mats Granvik"
+        ],
+        "locator": "OEIS A192763, COMMENTS, the first two sentences. The array is fixed by the corner-one programs in MATHEMATICA and PROG (Michael Somos, 19 July 2011), agreeing with the Granvik–Gérard program (10 July 2011).",
+        "path": "README.md",
+        "prior_credit": "Mats Granvik posed the two conjectures in OEIS A192763. The executable recurrences were contributed by Granvik and Olivier Gérard and by Michael Somos in July 2011. The fixed TrureTuring declaration D5.S3.Arith.GranvikMertensArray.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves both identities, including the diagonal at one and every first-row index at least two.",
+        "revision": "9c9d6b4057aec77ae9a184c040ccc719f6c7c686",
+        "sha256": "a42029d0087d5ddff04c91df6494815ad95a163b7f8159d5281089da167ae3a4"
+      },
+      "state": "preparing",
+      "target_digest": "26ed1ca128c3cb0a73a332d463146c4af84058a8327b95c2055483eb49f55c0e"
+    }
+  }
 }
